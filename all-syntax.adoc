@@ -1,0 +1,248 @@
+= adoc-lens All-Syntax Verification
+:doctype: article
+:toc: left
+:toclevels: 3
+:sectnums:
+:sectnumlevels: 3
+:experimental:
+:showtitle:
+:url-home: https://asciidoctor.org
+
+[abstract]
+== Abstract
+
+This document exercises the official AsciiDoc syntax supported by
+adoc-lens so the rendered HTML can be inspected interactively.
+
+IMPORTANT: Text wrapped in *bold*, _italic_, and `monospace` should all render correctly.
+
+== Text and Inline Formatting
+
+=== Paragraphs and Line Breaks
+
+A normal paragraph with *strong*, _emphasis_, `inline code`, *nested _emphasis_ inside strong*,
+#highlighted#, [.underline]#underlined#, [.line-through]#struck through#, ^superscript^, and ~subscript~ text.
+
+This line ends with a hard break +
+so the next sentence starts on a new line.
+
+An escaped attribute reference: {url-home}; an attribute in prose: {doctype}.
+
+=== Links and Cross References
+
+. Bare URL: https://asciidoctor.org
+. Link with label: https://asciidoctor.org[Asciidoctor,window=_blank]
+. Mail link: mailto:hello@example.com[hello@example.com]
+. Link macro: link:https://example.com[Example site]
+. Internal link: <<inline-macros,Inline Macros>> (see <<inline-macros>>)
+. Download link: link:all-syntax-diagram.svg[Diagram SVG,role=download]
+
+[[custom-anchor]]
+An anchor paragraph referenced by <<custom-anchor>>.
+
+=== Inline Macros
+
+[[inline-macros]]
+Keyboard: kbd:[Ctrl+C], kbd:[Ctrl+Shift+V]; button: btn:[Save]; menu: menu:File[Save As...];
+footnote:[This is a footnote attached to inline text.]; index term: indexterm:[AsciiDoc, syntax].
+
+Pass inline: +++<span style="color:#ba3925;font-weight:bold">raw passthrough</span>+++ and
+special characters: < > & and a literal `+` plus sign.
+
+=== Quoted Text and Verses
+
+> A block quotation with a citation.
+> -- Author Name
+
+[verse]
+____
+Roses are red,
+code is gray,
+render my words
+in a browser today.
+____
+
+=== Admonitions
+
+NOTE: Notes highlight supplemental information.
+
+TIP: Tips offer shortcuts and best practices.
+
+IMPORTANT: Important items need attention.
+
+WARNING: Warnings call out risky operations.
+
+CAUTION: Cautions flag potential damage.
+
+=== Lists
+
+.Unordered (nested and mixed)
+* First item
+** Nested item
+*** Deeper nested item
+* Second item with *bold* text
+
+.Ordered (nested and mixed)
+. First step
+.. Sub-step one
+.. Sub-step two
+. Second step
+
+.Checklist
+* [ ] Unchecked task
+* [x] Checked task
+
+.Definition list
+AsciiDoc:: Human-readable plain-text markup format.
+Asciidoctor:: The reference processor for AsciiDoc.
+adoc-lens:: Single-file AsciiDoc previewer for AI coding tools.
+
+=== Images and Figures
+
+image::all-syntax-diagram.svg[adoc-lens diagram,200,align=center]
+
+.Figure caption for the diagram
+image::all-syntax-diagram.svg[adoc-lens diagram,240]
+
+== Tables
+
+=== Basic Table
+
+[cols="2,1,3",options="header"]
+|===
+| Name | Count | Description
+| Alpha | 1 | First row
+| Beta | 2 | Second row with `code`
+| Gamma | 3 | Third row with *bold*
+|===
+
+=== Cell Span and Formatting
+
+[cols="1,1,1",options="header,autowidth"]
+|===
+| Header A | Header B | Header C
+
+.2+| Spans two rows
+| B1 | C1
+| B2 | C2
+
+3+| Full-width row using colspan
+|===
+
+=== AsciiDoc Cell and Listing Cell
+
+[cols="1,1",options="header"]
+|===
+| Cell Type | Content
+
+| a|
+* list item one
+* list item two
+
+| l|
+line one
+line two
+|===
+
+== Blocks
+
+=== Listing, Source, and Callouts
+
+----
+A literal listing block preserves
+  indentation and spacing.
+----
+
+[source,ruby,linenums]
+----
+def greet(name) # <1>
+  puts "Hello, #{name}" # <2>
+end
+----
+<1> Defines a method taking one argument.
+<2> Prints a greeting to standard output.
+
+=== Literal, Open, Example, Sidebar, and Quote Blocks
+
+....
+Literal block using dot delimiters.
+....
+
+--
+Open block content lives between double hyphen delimiters.
+--
+
+.Example block title
+====
+An example block wraps related content.
+====
+
+.Sidebar title
+****
+A sidebar is an aside that sits beside the main text.
+****
+
+[quote, Ada Lovelace, Notes]
+____
+That brain of mine is something more than merely mortal.
+____
+
+=== Page and Thematic Breaks
+
+Thematic break follows.
+
+'''
+
+Page break follows.
+
+<<<
+
+== Advanced Syntax
+
+=== Footnotes, Index Terms, and Bibliography
+
+A sentence with a footnote:[A second footnote in the document.] and
+((term, primary)) index entry.
+
+Bibliography entry: <<bib-asciidoctor>>.
+
+=== Description Lists and Nested Structures
+
+* Item containing an open paragraph.
++
+A paragraph attached to a list item.
++
+----
+A listing attached to a list item.
+----
+* Following item.
+
+* Level one
+** Level two
+*** Level three
+**** Level four
+***** Level five
+
+=== Table of Contents and Section Numbering
+
+This document declares `:toc: left`, `:toclevels: 3`, `:sectnums:`, and
+`:sectnumlevels: 3` in its header, so the generated HTML includes a
+navigable table of contents and numbered section headings.
+
+=== Special Characters and Escaping
+
+Literal ampersand: &amp; and angle brackets: &lt;tag&gt;.
+Escaped macro-like text: \{url-home} remains visible as text.
+
+==== Level Four Heading
+
+A fourth-level heading renders below the third-level heading.
+
+=== Includes
+
+include::all-syntax-included.adoc[]
+
+[bibliography]
+== References
+
+* [[[bib-asciidoctor, Asciidoctor]]] Asciidoctor Project. https://asciidoctor.org[Asciidoctor].

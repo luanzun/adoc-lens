@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Smoke test binary and runtime
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            BIN="./dist/adoc-lens.exe"
+          else
+            BIN="./dist/adoc-lens"
+          fi
+          "$BIN" --version
+          test -s dist/adoc-lens.js
+          mkdir -p smoke
+          printf '= Smoke\n\nHello *lens*\n' > smoke/doc.adoc
+          "$BIN" --portable smoke/doc.adoc
+          test -s smoke/adoc-lens.js
+          "$BIN" --out smoke/out.html smoke/doc.adoc
+          test -s smoke/out.html
+          "$BIN" --no-open smoke/doc.adoc

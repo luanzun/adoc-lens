@@ -1,0 +1,5 @@
+This paragraph is pulled in from `all-syntax-included.adoc` by an `include::`
+directive.
+
+* Included list item one
+* Included list item two

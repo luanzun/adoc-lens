@@ -1,0 +1,28 @@
+{
+  "name": "adoc-lens",
+  "version": "0.1.0",
+  "description": "Single-file AsciiDoc previewer and writing skill for AI coding tools",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "dev": "bun run src/cli.ts",
+    "mcp": "bun run src/cli.ts mcp",
+    "build:runtime": "bun build src/browser.ts --target browser --format iife --minify --outfile dist/adoc-lens.js",
+    "build:cli": "bun build src/cli.ts --compile --outfile dist/adoc-lens",
+    "build": "npm run build:runtime && npm run build:cli",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "tsc --noEmit && bun test"
+  },
+  "dependencies": {
+    "@asciidoctor/core": "^4.4.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^24.0.0",
+    "bun": "^1.4.5",
+    "typescript": "^5.9.0"
+  }
+}
