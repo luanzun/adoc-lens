@@ -2,7 +2,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { PreviewError, renderFile, writePreview } from "../src/render.ts";
+import { PreviewError, exportHtml, renderFile, writePreview } from "../src/render.ts";
 
 const dirs: string[] = [];
 
@@ -66,12 +66,13 @@ describe("renderFile", () => {
     const file = join(dir, "doc.adoc");
     writeFileSync(
       file,
-      "= Doc\n\nimage::pic.svg[Pic]\n\nlink:other.adoc[Other] and https://example.com[Web] and <<anchor>>.\n\n[[anchor]]\nAnchor.\n",
+      "= Doc\n\nimage::pic.svg[Pic]\n\nlink:other.adoc[Other] and link:other.adoc?x=1#frag[Part] and https://example.com[Web] and <<anchor>>.\n\n[[anchor]]\nAnchor.\n",
     );
 
     const { html } = await renderFile(file);
     expect(html).toMatch(/src="file:\/\/\/.*pic\.svg"/);
     expect(html).toMatch(/href="file:\/\/\/.*other\.adoc"/);
+    expect(html).toMatch(/href="file:\/\/\/.*other\.adoc\?x=1#frag"/);
     expect(html).toContain('href="https://example.com"');
     expect(html).toContain('href="#anchor"');
   });
@@ -109,6 +110,16 @@ describe("renderFile", () => {
     const txt = join(dir, "notes.txt");
     writeFileSync(txt, "= Title\n");
     await expect(renderFile(txt)).rejects.toBeInstanceOf(PreviewError);
+  });
+
+  test("exportHtml refuses to overwrite the source file", async () => {
+    const dir = tempDir();
+    const file = join(dir, "doc.adoc");
+    const source = "= Doc\n\nKeep me\n";
+    writeFileSync(file, source);
+
+    await expect(exportHtml(file, file)).rejects.toThrow("Output path must differ from source file");
+    expect(readFileSync(file, "utf8")).toBe(source);
   });
 
   test("writePreview writes a stable HTML file under the temp directory", async () => {

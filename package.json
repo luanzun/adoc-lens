@@ -1,6 +1,6 @@
 {
   "name": "adoc-lens",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Single-file AsciiDoc previewer and writing skill for AI coding tools",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",

@@ -33,14 +33,16 @@ function absolutizeLocalUrls(html: string, baseDir: string): string {
     if (!value || value.startsWith("#") || value.startsWith("//") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) {
       return match;
     }
-    let target = value.split(/[?#]/)[0];
+    const suffixMatch = value.match(/[?#].*$/);
+    const suffix = suffixMatch ? suffixMatch[0] : "";
+    let target = suffix ? value.slice(0, -suffix.length) : value;
     if (!target) return match;
     try {
       target = decodeURIComponent(target);
     } catch {
       // Keep the raw value if it is not valid percent-encoding.
     }
-    return `${attr}="${pathToFileURL(resolve(baseDir, target)).href}"`;
+    return `${attr}="${pathToFileURL(resolve(baseDir, target)).href}${suffix}"`;
   });
 }
 
@@ -90,6 +92,12 @@ export async function writePreview(input: string): Promise<PreviewResult> {
 export async function exportHtml(input: string, output: string): Promise<ExportResult> {
   const { sourcePath, html } = await renderFile(input);
   const outputPath = resolve(output);
+  const samePath =
+    outputPath === sourcePath ||
+    (process.platform === "win32" && outputPath.toLowerCase() === sourcePath.toLowerCase());
+  if (samePath) {
+    throw new PreviewError(`Output path must differ from source file: ${sourcePath}`);
+  }
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, html, "utf8");
   return { sourcePath, outputPath };

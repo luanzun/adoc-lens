@@ -29,7 +29,7 @@ describe("cli", () => {
   test("prints the version", () => {
     const res = runCli(["--version"]);
     expect(res.status).toBe(0);
-    expect(res.stdout.trim()).toBe("adoc-lens 0.1.0");
+    expect(res.stdout.trim()).toBe("adoc-lens 0.1.1");
   });
 
   test("renders a file with --no-open and prints the preview path", () => {

@@ -1,7 +1,7 @@
 # adoc-lens
 
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.1.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.1-green.svg)](CHANGELOG.md)
 [![CI](https://github.com/luanzun/adoc-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/luanzun/adoc-lens/actions/workflows/ci.yml)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#安装)
 [![Asciidoctor.js](https://img.shields.io/badge/engine-Asciidoctor.js-red.svg)](https://github.com/asciidoctor/asciidoctor.js)
@@ -46,6 +46,16 @@ AI 工具擅长写 Markdown，但终端和对话式 agent 通常无法把 AsciiD
 
 ```bash
 chmod +x adoc-lens-linux-x64
+```
+
+每次发布还包含 `LICENSE`、`THIRD_PARTY_NOTICES.md` 和 `SHA256SUMS.txt`。
+可使用 `sha256sum -c SHA256SUMS.txt` 校验下载文件。
+
+发布版二进制未做代码签名。Windows SmartScreen/Defender 或 macOS Gatekeeper
+可能弹出警告；确认信任后校验 SHA-256 并允许运行。macOS 复制二进制后需要移除隔离标记：
+
+```bash
+xattr -d com.apple.quarantine adoc-lens-macos-arm64
 ```
 
 请将 `adoc-lens.js` 放在可执行文件旁边，供 `--portable` 复制到文档目录。

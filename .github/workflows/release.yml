@@ -66,10 +66,14 @@ jobs:
     needs: [build, runtime]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: release
           merge-multiple: true
+      - name: Add license files
+        run: |
+          cp LICENSE THIRD_PARTY_NOTICES.md release/
       - name: Generate checksums
         run: |
           cd release

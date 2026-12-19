@@ -14,6 +14,31 @@ adoc-lens bundles the following third-party components.
 - License: MIT
 - Source: <https://github.com/asciidoctor/asciidoctor>
 
+## Model Context Protocol TypeScript SDK (`@modelcontextprotocol/sdk`)
+
+- Copyright (c) 2024 Anthropic, PBC
+- License: MIT
+- Source: <https://github.com/modelcontextprotocol/typescript-sdk>
+
+## Zod (`zod`)
+
+- Copyright (c) 2025 Colin McDonnell
+- License: MIT
+- Source: <https://github.com/colinhacks/zod>
+
+## Bun runtime (embedded in compiled executables)
+
+- Copyright (c) 2022-present Bun contributors
+- License: MIT
+- Source: <https://github.com/oven-sh/bun>
+
+Compiled executables also include portions of Bun's bundled third-party
+components; see the Bun license and notices at
+<https://github.com/oven-sh/bun/blob/main/LICENSE.md>.
+
+Additional transitive npm dependencies are recorded in `package-lock.json` and
+remain under their respective licenses.
+
 ### MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

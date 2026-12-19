@@ -1,7 +1,7 @@
 # adoc-lens
 
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.1.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.1-green.svg)](CHANGELOG.md)
 [![CI](https://github.com/luanzun/adoc-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/luanzun/adoc-lens/actions/workflows/ci.yml)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#install)
 [![Asciidoctor.js](https://img.shields.io/badge/engine-Asciidoctor.js-red.svg)](https://github.com/asciidoctor/asciidoctor.js)
@@ -48,6 +48,17 @@ Put the binary in a directory on `PATH` and make it executable on Unix:
 
 ```bash
 chmod +x adoc-lens-linux-x64
+```
+
+Each release also includes `LICENSE`, `THIRD_PARTY_NOTICES.md`, and
+`SHA256SUMS.txt`. Verify downloads with `sha256sum -c SHA256SUMS.txt`.
+
+Release binaries are not code-signed. Windows SmartScreen/Defender or macOS
+Gatekeeper may warn about them; verify the checksum and allow the file if you
+trust it. On macOS, remove the quarantine flag after copying the binary:
+
+```bash
+xattr -d com.apple.quarantine adoc-lens-macos-arm64
 ```
 
 Keep `adoc-lens.js` next to the binary so `--portable` can copy it next to
